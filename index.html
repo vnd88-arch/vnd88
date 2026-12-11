@@ -1,1 +1,321 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0756d9">
+  <meta name="description" content="VND88 - Sân chơi giải trí trực tuyến, đa dạng trò chơi và quà tặng hấp dẫn.">
+  <title>VND88 — Sân chơi giải trí trực tuyến</title>
+  <style>
+    :root {
+      color-scheme: only light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --deep-blue: #062b89;
+      --bright-blue: #087bf2;
+      --ice: #b7eeff;
+      --gold: #ffd42a;
+    }
 
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: #fff;
+      background: #0876e8;
+    }
+
+    .page {
+      position: relative;
+      display: grid;
+      min-height: 100svh;
+      overflow: hidden;
+      isolation: isolate;
+      place-items: center;
+      padding: clamp(24px, 5vw, 72px);
+      background:
+        radial-gradient(ellipse at 68% 80%, rgba(52, 190, 255, .9) 0, transparent 37%),
+        radial-gradient(ellipse at 6% 3%, #1685ff 0, transparent 25%),
+        linear-gradient(145deg, #041b68 0%, #0645b8 48%, #087fe9 100%);
+    }
+
+    .page::before,
+    .page::after {
+      position: absolute;
+      z-index: -1;
+      right: -9vw;
+      bottom: -19vw;
+      left: -9vw;
+      height: 34vw;
+      min-height: 220px;
+      border-radius: 50% 50% 0 0 / 24% 24% 0 0;
+      content: "";
+      transform: rotate(-3deg);
+    }
+
+    .page::before {
+      background: linear-gradient(180deg, #f8fdff 0%, #d7efff 56%, #9bd5ff 100%);
+      box-shadow: 0 -12px 50px rgba(213, 244, 255, .42);
+    }
+
+    .page::after {
+      right: -15vw;
+      bottom: -25vw;
+      left: 28vw;
+      height: 31vw;
+      background: linear-gradient(180deg, rgba(255,255,255,.92), #cceaff 72%);
+      transform: rotate(5deg);
+    }
+
+    .snow {
+      position: absolute;
+      z-index: -1;
+      color: rgba(255, 255, 255, .88);
+      text-shadow: 0 0 18px rgba(177, 235, 255, .7);
+      user-select: none;
+    }
+
+    .snow-one { top: 9%; left: 4%; font-size: 46px; }
+    .snow-two { top: 12%; right: 7%; font-size: 36px; }
+    .snow-three { top: 29%; left: 52%; color: #96d9ff; font-size: 27px; }
+    .snow-four { top: 52%; right: 4%; font-size: 28px; }
+
+    .hero {
+      display: grid;
+      width: min(1180px, 100%);
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+      align-items: center;
+      gap: clamp(12px, 3vw, 54px);
+      padding-bottom: clamp(42px, 8vh, 100px);
+    }
+
+    .copy { text-align: center; }
+
+    .brand {
+      margin: 0;
+      color: #ffe15a;
+      font-size: clamp(76px, 13vw, 172px);
+      font-weight: 1000;
+      letter-spacing: -.075em;
+      line-height: .96;
+      -webkit-text-stroke: 2px #ffae00;
+      text-shadow: 0 4px 0 #d97700, 0 8px 0 #9b4e00, 0 12px 25px rgba(255, 181, 0, .45);
+    }
+
+    .tagline {
+      display: inline-block;
+      margin: clamp(18px, 3vw, 34px) 0 0;
+      padding: 10px clamp(14px, 2vw, 30px);
+      border-block: 2px solid rgba(255, 220, 86, .95);
+      color: #fff;
+      font-size: clamp(19px, 3vw, 38px);
+      font-style: italic;
+      font-weight: 900;
+      line-height: 1.15;
+      text-shadow: 0 2px 9px rgba(0, 29, 100, .55);
+    }
+
+    .subheading {
+      margin: 22px 0 0;
+      color: var(--ice);
+      font-size: clamp(16px, 2.2vw, 27px);
+      font-style: italic;
+      font-weight: 850;
+      text-shadow: 0 2px 10px rgba(0, 36, 112, .6);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: clamp(30px, 5vw, 54px);
+    }
+
+    .button {
+      display: inline-flex;
+      min-width: 215px;
+      min-height: 68px;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      padding: 14px 25px;
+      border: 2px solid rgba(255, 255, 255, .92);
+      border-radius: 999px;
+      color: #fff;
+      font-size: clamp(18px, 2vw, 24px);
+      font-weight: 900;
+      text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    }
+
+    .button:hover { transform: translateY(-3px); filter: brightness(1.06); }
+    .button:focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
+    .button:active { transform: translateY(0); }
+
+    .button-primary {
+      border-color: #fff2a1;
+      background: linear-gradient(180deg, #ffe943 0%, #ffbd00 100%);
+      box-shadow: 0 5px 0 #d58400, 0 10px 24px rgba(255, 190, 0, .42);
+      color: #131313;
+    }
+
+    .button-secondary {
+      background: linear-gradient(180deg, #0788ff, #0648c8);
+      box-shadow: 0 5px 0 #ffb329, 0 10px 24px rgba(0, 45, 154, .38);
+    }
+
+    .button-icon { font-size: 1.1em; line-height: 1; }
+
+    .mascot-wrap {
+      position: relative;
+      display: grid;
+      min-height: 430px;
+      place-items: center;
+      filter: drop-shadow(0 22px 20px rgba(0, 25, 99, .3));
+    }
+
+    .mascot {
+      position: relative;
+      display: grid;
+      width: clamp(250px, 33vw, 390px);
+      aspect-ratio: 1;
+      place-items: center;
+      border: 9px solid rgba(255, 255, 255, .85);
+      border-radius: 47% 47% 43% 43%;
+      background: linear-gradient(145deg, #0879ed 8%, #0344bd 73%);
+      box-shadow: inset 0 0 0 6px rgba(255, 208, 43, .9), inset 0 -24px 40px rgba(0, 22, 107, .3);
+      transform: rotate(3deg);
+    }
+
+    .mascot::before {
+      position: absolute;
+      top: -19px;
+      left: 12%;
+      width: 79%;
+      height: 53%;
+      border: 5px solid #ffd23a;
+      border-radius: 50% 50% 42% 42%;
+      background: linear-gradient(155deg, #fff 0 11%, #9ee8ff 12% 18%, #0755cf 20% 75%, #ffc923 78% 83%, #fff 85%);
+      content: "";
+      box-shadow: 0 6px 12px rgba(0, 16, 86, .35);
+    }
+
+    .mascot::after {
+      position: absolute;
+      top: -59px;
+      right: -7px;
+      width: 49%;
+      height: 44%;
+      border-radius: 85% 15% 50% 50%;
+      background: linear-gradient(135deg, #fff 0 18%, #f02d43 20% 80%, #a70f3b 100%);
+      content: "";
+      transform: rotate(20deg);
+    }
+
+    .face {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      width: 57%;
+      aspect-ratio: 1;
+      margin-top: 40px;
+      place-items: center;
+      border-radius: 48% 48% 46% 46%;
+      background: #fff5eb;
+      box-shadow: inset 0 -8px 14px rgba(255, 166, 152, .35);
+      color: #3b2630;
+      font-size: clamp(48px, 7vw, 76px);
+      line-height: 1;
+    }
+
+    .face::before { content: "⌒  ⌒"; position: absolute; top: 27%; font-size: .48em; font-weight: 900; }
+    .face::after { content: "●"; position: absolute; top: 48%; font-size: .22em; }
+
+    .scarf {
+      position: absolute;
+      z-index: 2;
+      bottom: 17%;
+      left: 7%;
+      width: 88%;
+      height: 15%;
+      border: 4px solid #ff5961;
+      border-radius: 999px;
+      background: repeating-linear-gradient(90deg, #e71937 0 23px, #fff 24px 30px);
+      box-shadow: 0 5px 8px rgba(0, 20, 90, .28);
+      transform: rotate(-3deg);
+    }
+
+    .gift {
+      position: absolute;
+      z-index: 3;
+      right: -8%;
+      bottom: 4%;
+      font-size: clamp(76px, 11vw, 130px);
+      transform: rotate(11deg);
+      filter: drop-shadow(0 8px 8px rgba(0, 30, 95, .3));
+    }
+
+    .sparkle { position: absolute; z-index: 4; color: #fff18c; font-size: 38px; }
+    .sparkle-one { top: 23%; left: 1%; }
+    .sparkle-two { right: 2%; bottom: 27%; font-size: 28px; }
+
+    @media (max-width: 760px) {
+      .page { padding: 42px 20px 96px; }
+      .hero { width: min(520px, 100%); grid-template-columns: 1fr; gap: 18px; padding-bottom: 48px; }
+      .copy { order: 1; }
+      .mascot-wrap { order: 0; min-height: 255px; }
+      .mascot { width: clamp(205px, 57vw, 270px); border-width: 7px; }
+      .gift { right: 6%; bottom: 0; font-size: 76px; }
+      .actions { flex-direction: column; align-items: center; gap: 14px; margin-top: 30px; }
+      .button { width: min(100%, 340px); min-height: 62px; }
+      .page::before { right: -40vw; bottom: -45vw; left: -45vw; height: 75vw; }
+      .page::after { right: -55vw; bottom: -52vw; left: 25vw; height: 65vw; }
+      .snow-three { top: 38%; left: 7%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <span class="snow snow-one" aria-hidden="true">❄</span>
+    <span class="snow snow-two" aria-hidden="true">❄</span>
+    <span class="snow snow-three" aria-hidden="true">❄</span>
+    <span class="snow snow-four" aria-hidden="true">❄</span>
+
+    <section class="hero" aria-labelledby="brand">
+      <div class="copy">
+        <h1 class="brand" id="brand">VND88</h1>
+        <p class="tagline">SÂN CHƠI GIẢI TRÍ TRỰC TUYẾN</p>
+        <p class="subheading">ĐA DẠNG TRÒ CHƠI – QUÀ TẶNG HẤP DẪN</p>
+        <nav class="actions" aria-label="Liên kết VND88">
+          <a class="button button-primary" href="https://vnd887.com/?id=152655552">
+            <span class="button-icon" aria-hidden="true">▶</span>
+            TRUY CẬP NGAY
+          </a>
+          <a class="button button-secondary" href="https://vnd887.com/?id=152655552">
+            <span class="button-icon" aria-hidden="true">♟</span>
+            ĐĂNG KÝ
+          </a>
+        </nav>
+      </div>
+
+      <div class="mascot-wrap" aria-hidden="true">
+        <span class="sparkle sparkle-one">✦</span>
+        <div class="mascot">
+          <div class="face">ᴗ</div>
+          <div class="scarf"></div>
+        </div>
+        <span class="gift">🎁</span>
+        <span class="sparkle sparkle-two">✦</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
